@@ -1,0 +1,2 @@
+rebuild host="":
+  nixos-rebuild --flake .#{{host}} switch --sudo
