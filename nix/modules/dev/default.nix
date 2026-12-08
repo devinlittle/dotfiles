@@ -29,6 +29,14 @@
       shfmt
       shellcheck
       tree-sitter
+
+      bun
     ];
+
+    programs.direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
+
   };
 }
