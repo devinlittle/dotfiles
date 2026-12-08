@@ -17,7 +17,6 @@
 
     environment.systemPackages = with pkgs; [
       firefox
-      ghostty
       bitwarden-desktop
       trilium-desktop
       orca-slicer

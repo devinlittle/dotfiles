@@ -1,0 +1,18 @@
+# Theme
+theme = catppuccin-mocha
+
+# Font configuration
+font-family = "Fira Code"
+font-size = 14
+cursor-style = block
+
+shell-integration-features = ssh-terminfo
+
+# Zellij fixes
+macos-option-as-alt = true
+
+keybind = alt+left=unbind
+keybind = alt+right=unbind
+
+keybind = alt+left=text:\x1b[1;3D
+keybind = alt+right=text:\x1b[1;3C

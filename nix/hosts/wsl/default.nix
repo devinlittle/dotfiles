@@ -16,10 +16,12 @@
   roles = {
     dev.enable = true;
     desktop.enable = false;
-    gaming.enable = true;
+    gaming.enable = false;
   };
 
   networking.hostName = "jemos";
+  networking.networkmanager.enable = false;
+  networking.wireless.enable = false;
 
   system.stateVersion = "26.11";
 }

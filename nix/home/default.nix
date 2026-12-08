@@ -8,7 +8,6 @@
 }:
 let
   dotfilesDir = "${config.home.homeDirectory}/dotfiles";
-  configDir = "${dotfilesDir}/.config";
   configEntries = builtins.attrNames (builtins.readDir ../../.config);
 
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
@@ -40,9 +39,6 @@ in
     '';
     ".gitconfig".source = link ".gitconfig";
     ".ssh".source = link ".ssh";
-
-    ".gnupg/gpg.conf".source = link ".gnupg/gpg.conf";
-    ".gnupg/scdaemon.conf".source = link ".gnupg/scdaemon.conf";
   };
 
   services.gpg-agent = {
@@ -59,12 +55,32 @@ in
       "E10885AE4651936132613F75D6633478927E5A53"
     ];
 
-    pinentry.package = if osConfig.roles.desktop.enable then pkgs.pinentry-qt else pkgs.pinentry-tty;
+    pinentry.package =
+      if (osConfig.networking.hostName == "jemos") then
+        (pkgs.writeShellScriptBin "pinentry-wsl" ''
+          exec "/mnt/c/Program Files/Gpg4win/bin/pinentry.exe" "$@"
+        '')
+      else if osConfig.roles.desktop.enable then
+        pkgs.pinentry-qt
+      else
+        pkgs.pinentry-tty;
 
     extraConfig = ''
       allow-loopback-pinentry
       no-grab
     '';
+  };
+
+  programs.gpg = {
+    enable = true;
+
+    settings = {
+      default-key = "F64B0BA9E39DBED521192424DB94FE4BC4CC9852";
+    };
+
+    scdaemonSettings = {
+      disable-ccid = true;
+    };
   };
 
   home.stateVersion = "26.11";

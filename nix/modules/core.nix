@@ -11,7 +11,7 @@
   networking.hostName = lib.mkDefault "";
   networking.dhcpcd.enable = lib.mkDefault true;
   networking.firewall.enable = false;
-  networking.networkmanager.enable = true;
+  networking.networkmanager.enable = lib.mkDefault true;
 
   users.mutableUsers = lib.mkDefault true;
   users.users.devin = {
@@ -73,6 +73,7 @@
     bind.dnsutils
     mtr
     netcat-gnu
+    kmod
     usbutils
     rsync
     wget
@@ -85,12 +86,6 @@
     pcsc-tools
     ccid
     yubikey-manager
-
-    fira
-    fira-code
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
 
     direnv
     nix-direnv

@@ -9,9 +9,17 @@
   options.roles.dev.enable = lib.mkEnableOption "development enviorment";
 
   config = lib.mkIf config.roles.dev.enable {
-    services.pcscd.enable = true;
+    services.pcscd = { enable = true; plugins = [ pkgs.ccid ]; };
+    services.udev.enable = true;
+
+    services.udev.packages = with pkgs; [
+      libu2f-host
+      yubikey-personalization
+    ];
 
     environment.systemPackages = with pkgs; [
+      ghostty
+
       clang
       llvm
       lld
@@ -33,6 +41,19 @@
       tree-sitter
 
       bun
+
+      statix
+
+      picocom
+    ];
+
+    fonts.packages = with pkgs; [
+      fira
+      fira-code
+      noto-fonts
+      nerd-fonts.fira-code
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
     ];
 
     programs.direnv = {
