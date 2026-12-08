@@ -9,6 +9,8 @@
   options.roles.dev.enable = lib.mkEnableOption "development enviorment";
 
   config = lib.mkIf config.roles.dev.enable {
+    services.pcscd.enable = true;
+
     environment.systemPackages = with pkgs; [
       clang
       llvm
@@ -37,6 +39,18 @@
       enable = true;
       nix-direnv.enable = true;
     };
+
+    programs.nix-ld.enable = true;
+    programs.nix-ld.libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
+      fuse3
+      icu
+      nss
+      openssl
+      curl
+      expat
+    ];
 
   };
 }

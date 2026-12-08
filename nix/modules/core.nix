@@ -32,6 +32,8 @@
     settings = {
       PasswordAuthentication = false;
       PermitRootLogin = "prohibit-password";
+      AllowAgentForwarding = true;
+      StreamLocalBindUnlink = "yes";
     };
   };
 
@@ -92,6 +94,7 @@
 
     direnv
     nix-direnv
+    nixfmt
 
     xfsprogs
   ];
