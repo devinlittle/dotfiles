@@ -8,6 +8,9 @@
   wsl = {
     enable = true;
     defaultUser = username;
+    interop.register = true;
+    startMenuLaunchers = true;
+    useWindowsDriver = true;
   };
 
   roles = {
