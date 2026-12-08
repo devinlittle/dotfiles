@@ -22,6 +22,13 @@ in
 
   home.file = {
     ".bashrc".source = link ".bashrc";
+    ".profile".text = ''
+      if [ -n "$BASH_VERSION" ]; then
+        if [ -f "$HOME/.bashrc" ]; then
+          . "$HOME/.bashrc"
+        fi
+      fi
+    '';
     ".gitconfig".source = link ".gitconfig";
     ".ssh".source = link ".ssh";
     ".gnupg".source = link ".gnupg";
