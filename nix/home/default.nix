@@ -79,8 +79,16 @@ in
     };
 
     scdaemonSettings = {
+      pcsc-shared = true;
       disable-ccid = true;
     };
+  };
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+    enableBashIntegration = true;
+    silent = true;
   };
 
   home.stateVersion = "26.11";
