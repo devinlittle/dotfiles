@@ -10,6 +10,7 @@
 
   imports = [
     ./cross.nix
+    ./docker.nix
   ];
 
   config = lib.mkIf config.roles.dev.enable {
