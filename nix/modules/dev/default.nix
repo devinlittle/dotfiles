@@ -8,8 +8,15 @@
 
   options.roles.dev.enable = lib.mkEnableOption "development enviorment";
 
+  imports = [
+    ./cross.nix
+  ];
+
   config = lib.mkIf config.roles.dev.enable {
-    services.pcscd = { enable = true; plugins = [ pkgs.ccid ]; };
+    services.pcscd = {
+      enable = true;
+      plugins = [ pkgs.ccid ];
+    };
     services.udev.enable = true;
 
     services.udev.packages = with pkgs; [
@@ -47,6 +54,18 @@
       picocom
     ];
 
+    programs.nix-ld.enable = true;
+    programs.nix-ld.libraries = with pkgs; [
+      stdenv.cc.cc
+      zlib
+      fuse3
+      icu
+      nss
+      openssl
+      curl
+      expat
+    ];
+
     fonts.packages = with pkgs; [
       fira
       fira-code
@@ -62,18 +81,6 @@
       enableBashIntegration = true;
       silent = true;
     };
-
-    programs.nix-ld.enable = true;
-    programs.nix-ld.libraries = with pkgs; [
-      stdenv.cc.cc
-      zlib
-      fuse3
-      icu
-      nss
-      openssl
-      curl
-      expat
-    ];
 
   };
 }
