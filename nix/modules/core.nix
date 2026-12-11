@@ -78,6 +78,7 @@
     rsync
     wget
     curl
+    copyparty
     bash-completion
 
     gnupg
