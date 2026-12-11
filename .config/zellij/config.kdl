@@ -360,7 +360,7 @@ pane_frames false
 //   - detach (Default)
 //   - quit
 // 
-on_force_close "quit"
+on_force_close "detach"
  
 // Configure the scroll back buffer size
 // This is the number of lines zellij stores for each pane in the scroll back
@@ -479,7 +479,7 @@ attach_to_session true
 // - false
 // Default: false
 // 
-web_server true
+web_server false
 // Whether to allow sessions started in the terminal to be shared through a local web server, assuming one is
 // running (see the `web_server` option for more details).
 // (Requires restart)
@@ -569,3 +569,5 @@ Default: 8558
 // typically work best. Set to 0 to use the number of (physical) CPU cores.
 // Note: This only applies to web clients at the moment.
 // client_async_worker_tasks 4
+show_release_notes false
+on_quit "detach"
