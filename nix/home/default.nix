@@ -4,6 +4,7 @@
   pkgs,
   username,
   osConfig,
+  inputs,
   ...
 }:
 let
@@ -13,6 +14,10 @@ let
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
 in
 {
+  imports = [
+    inputs.sops-nix.homeManagerModules.sops
+  ];
+
   home.username = username;
   home.homeDirectory = "/home/${username}";
 
@@ -22,6 +27,7 @@ in
     python3
     go
     unzip
+    sops
   ];
 
   xdg.configFile = lib.genAttrs configEntries (name: {
@@ -39,6 +45,19 @@ in
     '';
     ".gitconfig".source = link ".gitconfig";
     ".ssh".source = link ".ssh";
+  };
+
+  programs.gpg = {
+    enable = true;
+
+    settings = {
+      default-key = "F64B0BA9E39DBED521192424DB94FE4BC4CC9852";
+    };
+
+    scdaemonSettings = {
+      pcsc-shared = true;
+      disable-ccid = true;
+    };
   };
 
   services.gpg-agent = {
@@ -71,24 +90,27 @@ in
     '';
   };
 
-  programs.gpg = {
-    enable = true;
-
-    settings = {
-      default-key = "F64B0BA9E39DBED521192424DB94FE4BC4CC9852";
-    };
-
-    scdaemonSettings = {
-      pcsc-shared = true;
-      disable-ccid = true;
-    };
-  };
-
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
     enableBashIntegration = true;
     silent = true;
+  };
+
+  sops = {
+    defaultSopsFile = ../secrets/creds.yaml;
+    gnupg.home = "${config.home.homeDirectory}/.gnupg";
+
+    secrets = {
+      forgejo_pat = { };
+    };
+
+    templates."dev-secrets.env" = {
+      path = "${config.home.homeDirectory}/.config/sops-nix/dev-secrets.env";
+      content = ''
+        export FORGEJO_PAT="${config.sops.placeholder.forgejo_pat}"
+      '';
+    };
   };
 
   home.stateVersion = "26.11";

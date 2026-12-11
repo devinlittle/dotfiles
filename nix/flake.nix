@@ -9,6 +9,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -26,6 +31,7 @@
       self,
       nixpkgs,
       home-manager,
+      sops-nix,
       disko,
       nixos-wsl,
       ...
@@ -57,7 +63,7 @@
                 useUserPackages = true;
                 backupFileExtension = "backup";
                 extraSpecialArgs = { inherit inputs username hostname; };
-                users.${username} = import ./home/default.nix;
+                users.${username} = import ./home;
               };
             }
           ]
