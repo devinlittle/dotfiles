@@ -15,8 +15,22 @@
 
   roles = {
     dev.enable = true;
-    desktop.enable = false;
+    desktop.enable = true;
     gaming.enable = false;
+  };
+
+  nixpkgs.config = {
+    allowUnfree = true;
+  };
+
+  environment.sessionVariables = {
+    GALLIUM_DRIVER = "d3d12";
+    MESA_D3D12_DEFAULT_ADAPTER_NAME = "NVIDIA";
+    NIXOS_OZONE_WL = "1";
+    MOZ_ENABLE_WAYLAND = "1";
+    QT_QPA_PLATFORM = "wayland";
+    GDK_BACKEND = "wayland";
+    LD_LIBRARY_PATH = [ "/run/opengl-driver/lib" ];
   };
 
   networking.hostName = "jemos";
