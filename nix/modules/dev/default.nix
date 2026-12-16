@@ -25,6 +25,8 @@
       yubikey-personalization
     ];
 
+    virtualisation.spiceUSBRedirection.enable = true;
+
     environment.systemPackages = with pkgs; [
       ghostty
 

@@ -14,6 +14,10 @@
       enable = true;
       package = pkgs.wireshark;
     };
+    programs.virt-manager = {
+      enable = true;
+      package = pkgs.virt-manager;
+    };
 
     environment.systemPackages = with pkgs; [
       firefox
@@ -27,6 +31,14 @@
       helvum
       yubioath-flutter
       vesktop
+      virt-viewer
+
+      #     kdePackages.krdp
+      #     kdePackages.ark
+      #     kdePackages.dolphin
+      #     kdePackages.kate
+      #     kdePackages.gwenview
     ];
+
   };
 }
