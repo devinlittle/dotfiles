@@ -50,6 +50,7 @@
     fastfetch
     onefetch
     cmatrix
+    file
 
     neovim
     vim
