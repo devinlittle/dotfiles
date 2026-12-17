@@ -103,13 +103,26 @@ in
 
     secrets = {
       forgejo_pat = { };
+      cpp_user = { };
+      cpp_password = { };
     };
 
-    templates."dev-secrets.env" = {
-      path = "${config.home.homeDirectory}/.config/sops-nix/dev-secrets.env";
-      content = ''
-        export FORGEJO_PAT="${config.sops.placeholder.forgejo_pat}"
-      '';
+    templates = {
+      "dev-secrets.env" = {
+        path = "${config.home.homeDirectory}/.config/sops-nix/dev-secrets.env";
+        content = ''
+          export FORGEJO_PAT="${config.sops.placeholder.forgejo_pat}"
+        '';
+      };
+      "netrc" = {
+        path = "${config.home.homeDirectory}/.netrc";
+        mode = "0600";
+        content = ''
+          machine rpi.cpp.devinlittle.net
+          login ${config.sops.placeholder.cpp_user}
+          password ${config.sops.placeholder.cpp_password}
+        '';
+      };
     };
   };
 
