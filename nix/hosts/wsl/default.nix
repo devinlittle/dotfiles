@@ -8,6 +8,7 @@
   wsl = {
     enable = true;
     defaultUser = username;
+    usbip.enable = true;
     interop.register = true;
     startMenuLaunchers = true;
     useWindowsDriver = true;
