@@ -29,6 +29,7 @@
 
     environment.systemPackages = with pkgs; [
       ghostty
+      ttyd
 
       clang
       llvm
@@ -53,6 +54,7 @@
       bun
 
       statix
+      manix
 
       picocom
     ];

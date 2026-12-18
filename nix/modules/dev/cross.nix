@@ -29,5 +29,6 @@ in
     boot.binfmt.emulatedSystems = lib.filter (
       system: system != pkgs.stdenv.hostPlatform.system
     ) allTargets;
+    boot.binfmt.addEmulatedSystemsToNixSandbox = false;
   };
 }
