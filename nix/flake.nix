@@ -41,15 +41,15 @@
 
       mkHost =
         {
-          hostname,
+          host,
           system,
           extraModules ? [ ],
         }:
         nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit inputs username hostname; };
+          specialArgs = { inherit inputs username host; };
           modules = [
-            ./hosts/${hostname}/default.nix
+            ./hosts/${host}/default.nix
 
             ./modules/core.nix
             ./modules/desktop
@@ -62,7 +62,7 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 backupFileExtension = "backup";
-                extraSpecialArgs = { inherit inputs username hostname; };
+                extraSpecialArgs = { inherit inputs username; };
                 users.${username} = import ./home;
               };
             }
@@ -73,7 +73,7 @@
     {
       nixosConfigurations = {
         qemu-aarch64 = mkHost {
-          hostname = "qemu-aarch64";
+          host = "qemu-aarch64";
           system = "aarch64-linux";
           extraModules = [
             disko.nixosModules.disko
@@ -82,7 +82,7 @@
         };
 
         wsl = mkHost {
-          hostname = "wsl";
+          host = "wsl";
           system = "x86_64-linux";
           extraModules = [ nixos-wsl.nixosModules.default ];
         };
