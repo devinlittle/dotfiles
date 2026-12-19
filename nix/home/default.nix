@@ -14,49 +14,120 @@ let
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
 in
 {
-  imports = [
-    inputs.sops-nix.homeManagerModules.sops
-  ];
+  home = {
+    # this is just "username = username;"
+    inherit username;
+    homeDirectory = "/home/${username}";
 
-  home.username = username;
-  home.homeDirectory = "/home/${username}";
+    packages = with pkgs; [
+      nodejs
+      cargo
+      python3
+      go
+      unzip
+      sops
+    ];
 
-  home.packages = with pkgs; [
-    nodejs
-    cargo
-    python3
-    go
-    unzip
-    sops
-  ];
+    file = {
+      ".profile".text = ''
+        if [ -n "$BASH_VERSION" ]; then
+          if [ -f "$HOME/.bashrc" ]; then
+            . "$HOME/.bashrc"
+          fi
+        fi
+      '';
+    };
+  };
 
   xdg.configFile = lib.genAttrs configEntries (name: {
     source = link ".config/${name}";
   });
 
-  home.file = {
-    ".bashrc".source = link ".bashrc";
-    ".profile".text = ''
-      if [ -n "$BASH_VERSION" ]; then
-        if [ -f "$HOME/.bashrc" ]; then
-          . "$HOME/.bashrc"
-        fi
-      fi
-    '';
-    ".gitconfig".source = link ".gitconfig";
-    ".ssh".source = link ".ssh";
-  };
+  programs = {
+    bash = {
+      enable = true;
 
-  programs.gpg = {
-    enable = true;
-
-    settings = {
-      default-key = "F64B0BA9E39DBED521192424DB94FE4BC4CC9852";
+      initExtra = builtins.readFile ../../.bashrc_extra;
     };
 
-    scdaemonSettings = {
-      pcsc-shared = true;
-      disable-ccid = true;
+    git = {
+      enable = true;
+      settings = {
+        user = {
+          name = "Devin Little";
+          email = "devinlittlee@example.com";
+        };
+        init.defaultBranch = "master";
+        pull.rebase = true;
+        push.autoSetupRemote = true;
+        core.editor = "nvim";
+
+        user.signingkey = "DB94FE4BC4CC9852";
+        commit.gpgsign = true;
+        tag.gpgSign = true;
+      };
+    };
+
+    gpg = {
+      enable = true;
+
+      settings = {
+        default-key = "F64B0BA9E39DBED521192424DB94FE4BC4CC9852";
+      };
+
+      scdaemonSettings = {
+        pcsc-shared = true;
+        disable-ccid = true;
+      };
+    };
+
+    ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+
+      settings = {
+        "*" = {
+          controlMaster = "auto";
+          controlPath = "~/.ssh/master-%r@%n:%p";
+          controlPersist = "10m";
+          serverAliveInterval = 60;
+          serverAliveCountMax = 3;
+        };
+      };
+    };
+
+    lazygit = {
+      enable = true;
+
+      enableBashIntegration = true;
+    };
+
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+      enableBashIntegration = true;
+      silent = true;
+    };
+
+    readline = {
+      enable = true;
+      variables = {
+        completion-ignore-case = true;
+        show-all-if-ambiguous = true;
+        colored-stats = true;
+        mark-symlinked-directories = true;
+      };
+    };
+
+    zoxide = {
+      enable = true;
+      enableBashIntegration = true;
+      options = [ "--cmd zd" ];
+    };
+
+    fzf = {
+      enable = true;
+      enableBashIntegration = true;
     };
   };
 
@@ -90,12 +161,9 @@ in
     '';
   };
 
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-    enableBashIntegration = true;
-    silent = true;
-  };
+  imports = [
+    inputs.sops-nix.homeManagerModules.sops
+  ];
 
   sops = {
     defaultSopsFile = ../secrets/creds.yaml;
