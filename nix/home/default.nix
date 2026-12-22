@@ -55,7 +55,7 @@ in
       settings = {
         user = {
           name = "Devin Little";
-          email = "devinlittlee@example.com";
+          email = "devinlittlee@gmail.com";
         };
         init.defaultBranch = "master";
         pull.rebase = true;
