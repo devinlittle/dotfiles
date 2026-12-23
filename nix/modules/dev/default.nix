@@ -34,6 +34,7 @@
       openssl
 
       fluxcd
+      kustomize
 
       lazygit
       stylua
