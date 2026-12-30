@@ -51,6 +51,8 @@
     onefetch
     cmatrix
     file
+    nvd
+    nh
 
     neovim
     vim
