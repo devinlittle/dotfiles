@@ -125,6 +125,11 @@ in
       options = [ "--cmd zd" ];
     };
 
+    eza = {
+      enable = true;
+      enableBashIntegration = true;
+    };
+
     fzf = {
       enable = true;
       enableBashIntegration = true;
