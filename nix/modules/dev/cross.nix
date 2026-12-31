@@ -8,8 +8,10 @@
 let
   allTargets = [
     "x86_64-linux"
+    "x86_64-linux"
     "aarch64-linux"
     "riscv64-linux"
+    "i686-linux"
   ];
 in
 {
@@ -18,6 +20,7 @@ in
       with pkgs;
       [
         pkgsCross.riscv64.stdenv.cc
+        pkgsCross.gnu32.stdenv.cc
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
         pkgsCross.aarch64-multiplatform.stdenv.cc

@@ -2,7 +2,6 @@
   config,
   pkgs,
   lib,
-  username,
   ...
 }:
 {
@@ -22,7 +21,11 @@
   services.spice-vdagentd.enable = true;
 
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
-  boot.kernelModules = [ "vhci-hcd" ];
+  boot.kernelModules = [
+    "usbip-core"
+    "usbip-host"
+    "vhci-hcd"
+  ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   hardware.enableRedistributableFirmware = true;
