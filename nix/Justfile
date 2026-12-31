@@ -1,9 +1,19 @@
 [private]
 default: help
 
+# rebuilds the system
 rebuild host="":
-  nixos-rebuild --flake .#{{host}} switch --sudo
+  nh os switch
 
+# updates the system and switches to it
+update:
+  nh os switch -u
+
+# updates without switching
+update-dry:
+  nix flake update
+
+# deploy this flake remotely to a machine not running nix
 remote-build-anywhere host="" ip="":
   nix run github:nix-community/nixos-anywhere -- \
   --flake .#{{host}} \
@@ -11,6 +21,7 @@ remote-build-anywhere host="" ip="":
   --generate-hardware-config nixos-generate-config ./hosts/{{host}}/hardware-configuration.nix \
   root@{{ip}}
 
+# deploy this flake remotely onto a machine already running nixos
 remote-rebuild host="" ip="" user="devin":
   nixos-rebuild switch \
     --flake .#{{host}} \
@@ -19,5 +30,6 @@ remote-rebuild host="" ip="" user="devin":
     --sudo \
     --ask-sudo-password
 
+# shows this
 help:
   @just --list

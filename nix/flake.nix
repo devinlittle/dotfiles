@@ -80,12 +80,15 @@
             ./hosts/qemu-aarch64/disko.nix
           ];
         };
+        nemos = self.nixosConfigurations.qemu-aarch64;
 
         wsl = mkHost {
           host = "wsl";
           system = "x86_64-linux";
           extraModules = [ nixos-wsl.nixosModules.default ];
         };
+
+        jemos = self.nixosConfigurations.wsl;
       };
     };
 }

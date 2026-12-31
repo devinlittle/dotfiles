@@ -5,6 +5,13 @@
   ...
 }:
 {
+
+  roles = {
+    dev.enable = true;
+    desktop.enable = true;
+    gaming.enable = false;
+  };
+
   wsl = {
     enable = true;
     defaultUser = username;
@@ -12,12 +19,6 @@
     interop.register = true;
     startMenuLaunchers = true;
     useWindowsDriver = true;
-  };
-
-  roles = {
-    dev.enable = true;
-    desktop.enable = true;
-    gaming.enable = false;
   };
 
   nixpkgs.config = {

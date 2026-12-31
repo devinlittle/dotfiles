@@ -51,7 +51,7 @@
     onefetch
     cmatrix
     file
-    nvd
+    dix
     nh
 
     neovim
@@ -98,6 +98,10 @@
     xfsprogs
   ];
 
+  programs.nh = {
+    enable = true;
+    flake = "/home/devin/dotfiles/nix";
+  };
   environment.etc."u2f_keys".text = ''
     devin:ZaFwJEJH7ar3PAgcNKZhbx7A3s4cJL5wYmaTstkm8+aWFMXN0DtVaUTub+fvCPfjXgvX5RJJRwn9pk6sAfKtYg==,buMBzoX21pM46fqI9hliu0yNxcziebqjSb7yeDVbRq1FXHL5RCiBIZvfLnHanPk6Jaozj6YVO82sKjgbIfAa3w==,es256,+presence
   '';
