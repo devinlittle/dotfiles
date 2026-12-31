@@ -22,6 +22,7 @@
       llvm
       lld
       lldb
+      gnumake
       #      compiler-rt
       mold
       ccache
@@ -32,6 +33,22 @@
       gperf
       patchelf
       openssl
+      openssl.out
+      openssl.dev
+      ncurses
+
+      pkg-config
+      ncurses.dev
+      openssl.dev
+      elfutils
+      elfutils.dev
+      flex
+      bison
+      bc
+      perl
+      python3
+      cpio
+      pahole
 
       fluxcd
       kustomize
@@ -61,7 +78,21 @@
         openssl
         curl
         expat
+        ncurses
+        elfutils
       ];
+    };
+
+    environment.pathsToLink = [
+      "/include"
+      "/lib/pkgconfig"
+    ];
+
+    environment.variables = {
+      PKG_CONFIG_PATH = "/run/current-system/sw/lib/pkgconfig";
+      CPATH = "/run/current-system/sw/include";
+      LIBRARY_PATH = "/run/current-system/sw/lib";
+      NIX_LDFLAGS = "-rpath /run/current-system/sw/lib";
     };
 
     fonts.packages = with pkgs; [
